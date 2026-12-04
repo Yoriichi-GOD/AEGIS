@@ -1,0 +1,9 @@
+# Stage implementation skill record
+4 December 2026. Owner: siege_stage. Scope: frontend/src/siege, frontend/tests/siege*. No shared files changed.
+- design-taste-frontend: C:/Users/nrgen/.codex/skills/design-taste-frontend/SKILL.md and app-screens reference read. Purpose: dominant real fortress on stage, purposeful control hierarchy, preserve existing palette/type/art. Stage is Experience, console Operate. Pinned game-event brief takes precedence over generic app dashboard patterns.
+- impeccable: full SKILL.md, new-work and craft-floor read; context launcher ran once against existing frontend/src/components/VillageBase.tsx. It resolved actual path but reported no PRODUCT/DESIGN; creative agent owns those. Existing VillageBase is visual authority. Explicit autonomous user brief and root instructions substitute for another interview; no new identity selection needed. Code-led established-world extension, screenshot review by independent Creative Director.
+- animate: full skill read. Rare explanatory motion, purpose state indication and spatial consistency. Motion14.14.0 already installed. Use transform/opacity; interruptible playback; reduced motion ships with controls.
+- animation-performance: full skill read. No per-frame React state, no animated layout/blur/shadow. Review actual performance separately from source-level properties; physical phones untested.
+- playwright-cli: full skill read. Existing @playwright/test1.65.1 supports repeatable event adapter and browser checks. Use project test runner without new dependencies.
+- Contract v1 and full MASTER_DIRECTIVE read. Existing api.ts/types.ts, engine event receipts, VillageBase, base-layout, defense-map CSS and format state diff inspected.
+Verification: pending implementation and real flow. Context launcher was successful; no simulated skill/tool invocation claimed.

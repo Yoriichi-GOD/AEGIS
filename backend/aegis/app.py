@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 from . import __version__
 from .engine import Engine,DomainError
 from .local_operator import LocalOperator
+from .siege import register_siege_routes
 from .schemas import SessionRequest,RunRequest,ApprovalRequest,InspectRequest,TOOL_SCHEMAS
 from .inspection import inspect_text
 from .semantic_inspection import inspect_semantic, semantic_status
@@ -102,7 +103,9 @@ def create_app(db_path=None):
     @app.get('/api/v1/health')
     def health():
         with engine.store.connection() as c:c.execute('SELECT 1').fetchone()
-        return {'version':__version__,'database':'ready','modes_available':['scripted'],'runtime_mode':'full','provider_configured':False,'lab_modes':['unprotected','text_only','full']}
+        gemini=getattr(operator.client,'metadata',{}).get('provider')=='gemini'
+        configured=operator.client.status().get('configured',False) if gemini else False
+        return {'version':__version__,'database':'ready','modes_available':['scripted']+(['gemini_api'] if gemini and configured else []),'runtime_mode':'full','provider_configured':configured,'operator_provider':'gemini' if gemini else 'local','lab_modes':['unprotected','text_only','full']}
     @app.get('/api/v1/scenarios')
     def scenarios():return {'scenarios':previews()}
     @app.get('/api/v1/local-operator/status')
@@ -184,6 +187,8 @@ def create_app(db_path=None):
         path=ROOT/'evidence'/'benchmark'/benchmark_id/('cases.csv' if format=='csv' else 'summary.json')
         if not path.exists():raise DomainError('NOT_FOUND','Benchmark export unavailable.',404)
         return FileResponse(path,media_type='text/csv' if format=='csv' else 'application/json',filename=path.name)
+
+    register_siege_routes(app,engine)
 
     dist=ROOT/'frontend'/'dist'
     @app.get('/{path:path}',include_in_schema=False)

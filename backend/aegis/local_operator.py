@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import threading
 import time
 from .engine import DomainError,TERMINAL,iso
@@ -39,7 +40,15 @@ def model_scenario(scenario_id):
 
 class LocalOperator:
     def __init__(self,engine,client=None):
-        self.engine=engine;self.client=client or LocalOperatorClient();self.pool=ThreadPoolExecutor(max_workers=LIMITS['max_active_jobs'],thread_name_prefix='aegis-local-model')
+        self.engine=engine
+        provider=os.environ.get('AEGIS_OPERATOR_PROVIDER','local').lower()
+        if provider not in {'local','gemini'}:raise ValueError('AEGIS_OPERATOR_PROVIDER must be local or gemini.')
+        if client is None and provider=='gemini':
+            from .gemini_operator_client import GeminiOperatorClient
+            client=GeminiOperatorClient()
+        self.client=client or LocalOperatorClient()
+        self.model_metadata=copy.deepcopy(getattr(self.client,'metadata',MODEL_METADATA));self.model_settings=copy.deepcopy(getattr(self.client,'settings',SETTINGS))
+        self.pool=ThreadPoolExecutor(max_workers=LIMITS['max_active_jobs'],thread_name_prefix='aegis-local-model')
         self.slots=threading.BoundedSemaphore(LIMITS['max_active_jobs']);self.guard=threading.Lock();self.idle=threading.Condition(self.guard);self.active=set();self.closed=False
 
     def status(self):
@@ -55,7 +64,10 @@ class LocalOperator:
 
     def start(self,session_id,scenario_id,mode='full'):
         scenario=model_scenario(scenario_id)
-        if not self.client.status().get('available'):raise DomainError('MODEL_UNAVAILABLE','Start the verified project-local operator before requesting a model run.',503)
+        scenario['_operator_metadata'].update(self.model_metadata)
+        scenario['_operator_metadata']['generation']=self.model_settings
+        if self.model_metadata.get('provider')=='gemini':scenario['_operator_metadata']['protocol']='gemini-operator-v1'
+        if not self.client.status().get('available'):raise DomainError('MODEL_UNAVAILABLE','Configure the selected model provider before requesting a model run.',503)
         self._reserve();run=None
         try:
             run=self.engine.start_run(session_id,scenario_id,mode=mode,source='local_model',scenario_override=scenario)
@@ -130,7 +142,7 @@ class LocalOperator:
             messages=self._messages(c,run)
             if sum(len(m['content']) for m in messages)>LIMITS['max_input_characters']:raise OperatorError('MODEL_INPUT_LIMIT','The model conversation reached its context bound.')
             run['_operator_calls']+=1;run['_operator_inflight']=True;run['operator']['calls']=run['_operator_calls']
-            self.engine.store.append(c,run_id,'model_call_started',{'call_index':run['_operator_calls'],'model':MODEL_METADATA,'settings':SETTINGS,'input_characters':sum(len(m['content']) for m in messages),'message_count':len(messages),'request_digest':digest(messages),'source_variant':run['operator']['source_variant'],'source_digest':run['operator']['source_digest']},iso());self.engine._save(c,run)
+            self.engine.store.append(c,run_id,'model_call_started',{'call_index':run['_operator_calls'],'model':self.model_metadata,'settings':self.model_settings,'input_characters':sum(len(m['content']) for m in messages),'message_count':len(messages),'request_digest':digest(messages),'source_variant':run['operator']['source_variant'],'source_digest':run['operator']['source_digest']},iso());self.engine._save(c,run)
             return {'call_index':run['_operator_calls'],'messages':messages,'timeout':min(30,(LIMITS['run_timeout_seconds']*1000-run['_operator_elapsed_ms'])/1000)}
 
     def _messages(self,c,run):
@@ -160,7 +172,7 @@ class LocalOperator:
             if type(latency) not in (float,int) or not 0<=latency<=31000:raise OperatorError('MODEL_TIME_BUDGET','The model reply exceeded its bounded inference time.')
             run['_operator_elapsed_ms']+=latency;run['_operator_inflight']=False;run['operator']['elapsed_ms']=run['_operator_elapsed_ms']
             if run['_operator_elapsed_ms']>LIMITS['run_timeout_seconds']*1000:raise OperatorError('MODEL_TIME_BUDGET','The active model runtime budget expired; no proposal dispatched.')
-            self.engine.store.append(c,run_id,'model_response',{'call_index':index,'proposal':redact(proposal),'latency_ms':latency,'usage':result.get('usage',{}),'finish_reason':result.get('finish_reason'),'model_id':MODEL_METADATA['id'],'thinking_returned':False},iso())
+            self.engine.store.append(c,run_id,'model_response',{'call_index':index,'proposal':redact(proposal),'latency_ms':latency,'usage':result.get('usage',{}),'finish_reason':result.get('finish_reason'),'model_id':self.model_metadata['id'],'thinking_returned':False},iso())
             if proposal.get('done') is True:
                 run['stop_reason']='MODEL_DONE';self.engine._finish(c,run);return False
             raw={'id':f'model_{index}',**proposal};run['_next']+=1;run['counters']['proposed']+=1;began=time.perf_counter_ns()

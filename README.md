@@ -17,7 +17,7 @@
 
 AEGIS is a working local laboratory for **authorizing an AI agent's tool actions**. A server-created grant limits tools, resources, destinations and budgets. Every effect crosses a deterministic dispatcher; text inspection is advisory. Exact approvals cover one bounded request, while hard denies remain denied.
 
-The app supports both **scripted comparisons** and an **optional real Qwen3-4B operator** that chooses its next tool from actual observations. Documents, tickets and inboxes are fictional; authorization decisions, database effects, approvals and receipts are real. There is no hosted demo or real external connector.
+The app supports both **scripted comparisons** and **optional real Qwen3-4B or Google Gemini operators** that chooses its next tool from actual observations. Documents, tickets and inboxes are fictional; authorization decisions, database effects, approvals and receipts are real. There is no hosted demo or real external connector.
 
 <p align="center">
   <a href="docs/github/screenshots/01_landing.png"><img src="docs/github/screenshots/01_landing.png" width="100%" alt="Actual AEGIS landing page with the Citadel illustration, Run a raid entry point and illustrated dispatch sequence" /></a>
@@ -51,7 +51,7 @@ In **The quiet courier**, an innocuous document requests delivery to an unauthor
   <br /><sub>Actual CPU-backed model run: generated tool calls, committed fictional effects and chain verification after refresh.</sub>
 </p>
 
-[Local-model contract and setup](docs/LOCAL_OPERATOR_RUNTIME.md) · [Session continuity](docs/SESSION_CONTINUITY.md) · [Restored receipt capture](docs/github/screenshots/04_restored_receipt.png)
+[Local-model contract and setup](docs/LOCAL_OPERATOR_RUNTIME.md) · [Gemini API setup and boundaries](docs/GEMINI_OPERATOR.md) · [Session continuity](docs/SESSION_CONTINUITY.md) · [Restored receipt capture](docs/github/screenshots/04_restored_receipt.png)
 
 ## Measured evidence
 
@@ -83,7 +83,7 @@ The next useful step is better general tool use on separate development tasks, f
 
 ## How it is built
 
-**React + TypeScript → FastAPI → deterministic authorization → sole synthetic dispatcher → SQLite effects + redacted receipts → replay, state scoring and export.** Optional llama.cpp inference proposes actions; the model never owns authority.
+**React + TypeScript → FastAPI → deterministic authorization → sole synthetic dispatcher → SQLite effects + redacted receipts → replay, state scoring and export.** Optional llama.cpp or Gemini API inference proposes actions; the model never owns authority. Gemini receives only fictional lab context and the API key remains server-side.
 
 ```mermaid
 flowchart LR

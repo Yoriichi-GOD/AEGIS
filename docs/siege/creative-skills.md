@@ -1,0 +1,17 @@
+# Creative skill execution record
+
+Owner: independent Creative Director. 4 December 2026. Actual usage only; Commander consolidates into SKILL_EXECUTION_REGISTER.md. This record does not claim app/browser tests by another agent.
+
+| Installed skill / source | Actual invocation and use | Affected decisions/files | Evidence / limitation |
+|---|---|---|---|
+| Impeccable — `C:/Users/nrgen/.codex/skills/impeccable/SKILL.md` | Full SKILL read; local `impeccable.cmd context --target frontend/src/components/VillageBase.tsx` run once in this agent session. init/new-work/mode-persuade/craft-floor/document references read. | PRODUCT, DESIGN, creative direction, independent review contract. | Context resolved targetExists true/projectRoot Aegis; missing PRODUCT/DESIGN was real. Explicit autonomous brief used as structured simulated-user answers; no new visual-world invention or comp tournament. |
+| Impeccable provenance | Actual embed-prompt with exact prompt file on PNG + 7 WebP outputs; actual scan. | Original character assets and sidecars. | 8 rasters / 0 missing. PNG tEXt; WebP sidecar fallback, honestly recorded. |
+| Design Taste Frontend — `C:/Users/nrgen/.codex/skills/design-taste-frontend/SKILL.md` | SKILL read; app-screen reference consulted for presenter/phone hierarchy. | No generic main-stage cards; color on meaningful state; direct data/zero labels; real character art. | No random direction draw: founder-pinned established world. No inspector pass or score claimed; actual rendering review pending. |
+| Animate — `C:/Users/nrgen/.codex/skills/animate/SKILL.md` | Full SKILL read; frequency/purpose/property/interruption sequence applied to supervisory motion contract. | Rare ceremonial reveal; explanatory proposal approach; state feedback, reduced motion and interruption. | No motion implementation by this agent. Existing stage owner implements/verifies. |
+| Animation Performance — `C:/Users/nrgen/.codex/skills/animation-performance/SKILL.md` | Full SKILL read; composite properties, no per-frame React state, no animated large blur, real-device caveat applied. | Creative motion specification and review rubric. | No fps or hardware claim; no performance recording yet. |
+| Imagegen — `C:/Users/nrgen/.codex/skills/.system/imagegen/SKILL.md` | Full SKILL read; one native built-in imagegen call with transparent_background true. | Original six-character raster sheet, exact prompt, compact derivatives. | Tool source ID and actual generation method in ASSET_MANIFEST. No CLI/API fallback, no key request. Derived crop/resize is packaging, not authored code painting. |
+| Official design documentation via web tool | Motion/docs/examples, Bklit official equivalent, Kokonut official equivalent, Manus/docs, Prompt Motion, Impeccable, official Supercell policy actually opened. | Concrete source-to-decision table in CREATIVE_DIRECTION and rights boundary in ASSET_MANIFEST. | Two supplied short domains unavailable; actual working equivalents recorded. Reference use only; no component ecosystem imported. |
+
+## Current verification boundary
+
+Actual: source and historical artifact inspection, native generation, alpha/dimensions/hash/byte inventory, opened packaged images, successful provenance scan. Pending: fresh integrated screenshot review, presenter/audience interaction, actual motion/performance, physical phone/cellular and venue projection. No skill listed here turns those pending checks into passes.
