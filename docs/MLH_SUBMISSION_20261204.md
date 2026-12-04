@@ -23,3 +23,6 @@ Desi Ghee: Saishreek Singh, Apoorv Jha, Noel David are all named in the submissi
 
 ## Demo
 The narrated MP4 and editable composition are in brag-output-20261204-gemini. Black and white; Times New Roman reading text; Clash display labels. The verified native-browser render is documented; a full HyperFrames check is not claimed.
+
+Final entry update verified: Submission Updated; Narrated Gemini demo (MP4) link is present. Public video URL: https://raw.githubusercontent.com/Yoriichi-GOD/AEGIS/main/brag-output-20261204-gemini/brag.mp4 . HTTP HEAD returned200 with10,984,223bytes. Verified source and video release dbcdd952bcc8715577cee85cd1d6394e8808b4d7 was fast-forwarded to main. The 12-minute target was exceeded: actual integration, provider diagnosis, tests, video rendering and submission update took approximately27minutes.
+

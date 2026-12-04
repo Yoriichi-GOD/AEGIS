@@ -25,7 +25,7 @@
     "gemini-3.5-flash-lite"
   ],
   "source_branch": "feature/raid-the-citadel",
-  "source_commit": "e8ba84d",
+  "source_commit": "dbcdd95",
   "ai_tools": [
     "codex",
     "coding:unknown"
@@ -42,7 +42,8 @@
     "Noel David"
   ],
   "live_demo": null,
-  "demo_video": "pending link",
+  "demo_video": "https://raw.githubusercontent.com/Yoriichi-GOD/AEGIS/main/brag-output-20261204-gemini/brag.mp4",
   "observed_confirmation": "Submitted Dec 4, 7:07 PM IST; prize category SUBMITTED",
-  "edits_allowed_until": "2026-12-04 23:59 IST"
+  "edits_allowed_until": "2026-12-04 23:59 IST",
+  "final_update_confirmation": "Submission Updated; narrated Gemini MP4 link visibly present"
 }
