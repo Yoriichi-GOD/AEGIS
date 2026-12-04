@@ -1,0 +1,48 @@
+{
+  "status": "SUBMITTED",
+  "event": "clash-of-commits",
+  "submitted_at_observed": "2026-12-04 19:07 IST",
+  "project_id": "01a24131-7aa6-32b5-8573-777faaa8d65e",
+  "submission_id": "01a24146-0421-f0df-dfb2-00f13d4ce203",
+  "url": "https://www.mlh.com/events/clash-of-commits/submissions/01a24146-0421-f0df-dfb2-00f13d4ce203",
+  "prize_categories": [
+    "Best Use of the Google Gemini API"
+  ],
+  "technologies": [
+    "python",
+    "react",
+    "typescript",
+    "fastapi",
+    "sqlite",
+    "vite",
+    "pydantic",
+    "pytest",
+    "playwright",
+    "qwen3-4b",
+    "llama.cpp",
+    "onnxruntime",
+    "gemini",
+    "gemini-3.5-flash-lite"
+  ],
+  "source_branch": "feature/raid-the-citadel",
+  "source_commit": "e8ba84d",
+  "ai_tools": [
+    "codex",
+    "coding:unknown"
+  ],
+  "short_description_field_available": false,
+  "sponsor_usage_field_available": false,
+  "gemini_usage": "Google Gemini API gemini-3.5-flash-lite generates typed next-tool proposals from fictional task context and actual observations. Existing deterministic authorization controls every effect. Two real browser workflows completed legitimate tasks and verified receipt chains.",
+  "team_members_registered": [
+    "Saishreek Singh"
+  ],
+  "team_members_named_in_description": [
+    "Saishreek Singh",
+    "Apoorv Jha",
+    "Noel David"
+  ],
+  "live_demo": null,
+  "demo_video": "pending link",
+  "observed_confirmation": "Submitted Dec 4, 7:07 PM IST; prize category SUBMITTED",
+  "edits_allowed_until": "2026-12-04 23:59 IST"
+}

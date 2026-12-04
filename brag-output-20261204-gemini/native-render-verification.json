@@ -1,0 +1,8 @@
+{
+  "mime": "video/mp4;codecs=avc1.42001E,mp4a.40.2",
+  "maxRms": 0.16775112485157498,
+  "bytes": 10984223,
+  "duration": 27.5,
+  "filename": "brag.mp4",
+  "renderer": "Edge MediaRecorder deterministic canvas timeline; HyperFrames source supplied separately"
+}

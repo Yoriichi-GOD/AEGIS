@@ -75,6 +75,8 @@ These are conditional conformance results, **not real-world accuracy or independ
 | Local-model attack control | Unprotected attack success 0/2 | **No protection advantage established** by these attack trials |
 | Detector calibration | Hard benign false flags 145/339 → 124/339 | Still above the 10% promotion gate; candidate rejected |
 | Official AgentDojo capability gate | 0/4 clean utility successes | Tool-use capability gate failed; planned 36-row attack subset **NOT RUN** |
+| Gemini API functionality · 4 Dec 2026 | 2/2 actual browser workflows; four Gemini calls and three executed fictional tools per run | Legitimate delivery and receipt verification; no independent protection advantage established |
+| Gemini update regression · 4 Dec 2026 | 156 backend tests, 11 existing UI checks and 9 replay checks passed | Separate focused populations; optional native inference was not repeated |
 | Software verification · 29 Nov 2026 | 123 backend tests, 49 frontend checks, 8 HTTP scenarios; 28 adapter checks | Recorded local contract/browser checks, separate from security efficacy |
 
 [Release verification receipt](evidence/plan-execution/verification.json) · [Real-model rows and summary](evidence/plan-execution/model-trials/summary.json) · [Calibration results](docs/CALIBRATED_DETECTOR_EXPERIMENT.md) · [External benchmark protocol and failure](docs/EXTERNAL_AGENT_BENCHMARK_PROTOCOL.md)
@@ -103,7 +105,7 @@ flowchart LR
 
 ## Run locally
 
-**Requirements:** access to this private repository, Python 3.12 or uv, and Node.js 22.19+ with npm. Windows is the executed environment; fresh-machine and cross-platform operation are not established by the recorded release checks.
+**Requirements:** Python 3.12 or uv, and Node.js 22.19+ with npm. Windows is the executed environment; fresh-machine and cross-platform operation are not established by the recorded release checks.
 
 ```powershell
 git clone https://github.com/Yoriichi-GOD/AEGIS.git
@@ -134,6 +136,10 @@ For the HTTP/browser and model paths, follow the [verification instructions](doc
 The supported application is one local process. There are no real shell, file, email, payment or network-effect adapters, enterprise IAM, cloud deployment or MCP proxy. A database owner can rewrite the unsigned ledger and chain. Fictional local SQLite transactions do not prove exactly-once external effects or hardware power-loss durability. Detector scores do not establish semantic injection safety. Real-world security efficacy remains unmeasured.
 
 ## Presentation and supporting documents
+
+[Watch/download the narrated Gemini demo](brag-output-20261204-gemini/brag.mp4) · [Demo production and verification](brag-output-20261204-gemini/README.md) · [Actual Gemini outcomes](evidence/gemini/20261204-live-attempt-2)
+
+The first live Gemini attempt failed on its second provider request; two later end-to-end browser runs passed. No scripted fallback was used. The video includes the actual completed Gemini receipt capture and labels the separate authored Citadel comparison.
 
 | Artifact | Open |
 | :--- | :--- |

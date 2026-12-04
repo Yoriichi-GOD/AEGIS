@@ -1,0 +1,27 @@
+{
+  "duration": 27.540933,
+  "width": 1920,
+  "height": 1080,
+  "signature": "ftyp",
+  "bytes": 10984223,
+  "decoded_frames": [
+    0.01,
+    1,
+    6,
+    12,
+    18.5,
+    24
+  ],
+  "decoded_audio": {
+    "maxRms": 0.13732928555058277,
+    "decodedBytes": 332742,
+    "verified": true
+  },
+  "audio_track_present": true,
+  "aac_codec_present": true,
+  "h264_codec_present": true,
+  "audio_source_max_rms": 0.16775112485157498,
+  "render_method": "Native Edge MediaRecorder fallback; editable HyperFrames source retained; full HyperFrames check not passed because ffprobe unavailable.",
+  "sha256": "623144EA2968801B7B7791C0826B87E511E5D43B23B75241612356CD077356F9",
+  "first_frame_review": "Decoded0.01s frame visually inspected; selected AEGISposter is present and nonblank."
+}

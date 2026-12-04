@@ -18,3 +18,7 @@ playwright-report/
 .chart-data-*/
 submission/*.zip
 datasets/
+
+brag-output*/tools/
+brag-output*/composition/.hyperframes/
+brag-output*/composition/assets/fonts/times*.ttf
