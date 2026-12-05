@@ -1,3 +1,5 @@
+> **Live recorded preview:** [Open AEGIS](https://aegis-three-topaz.vercel.app/) · [Compact evaluation source](https://github.com/Yoriichi-GOD/AEGIS-submission). The full gateway runs locally; the public page displays saved evidence. Chosen vertical: PS-CYB-02.
+
 <p align="center">
   <img src="docs/github/brand-banner.svg" width="100%" alt="AEGIS — The Citadel of Trust. Let agents think freely. Make every consequential action earn permission." />
 </p>

@@ -35,6 +35,7 @@ def setup():
     npm = shutil.which('npm.cmd' if os.name == 'nt' else 'npm')
     if not npm:
         raise SystemExit('Install Node.js 22+ (npm required), then rerun --setup.')
+    run([sys.executable, str(ROOT / 'scripts/restore_public_assets.py')])
     run([npm, 'ci'], ROOT / 'frontend')
     run([npm, 'run', 'build'], ROOT / 'frontend')
 

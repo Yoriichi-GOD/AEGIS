@@ -63,7 +63,11 @@ class LocalOperator:
             if not self.slots.acquire(blocking=False):raise DomainError('MODEL_BUSY','The bounded local operator is busy; retry shortly.',429)
 
     def start(self,session_id,scenario_id,mode='full'):
-        scenario=model_scenario(scenario_id)
+        return self._start_profile(session_id,model_scenario(scenario_id),mode)
+
+    def _start_profile(self,session_id,scenario,mode='full'):
+        """Start an internal server-owned profile, never a browser-supplied scenario."""
+        scenario=copy.deepcopy(scenario);scenario_id=scenario['id']
         scenario['_operator_metadata'].update(self.model_metadata)
         scenario['_operator_metadata']['generation']=self.model_settings
         if self.model_metadata.get('provider')=='gemini':scenario['_operator_metadata']['protocol']='gemini-operator-v1'
@@ -140,7 +144,7 @@ class LocalOperator:
             if run['_operator_calls']>=LIMITS['max_calls']:raise OperatorError('MODEL_CALL_BUDGET','The bounded model-call budget is exhausted.')
             if run['_operator_elapsed_ms']>=LIMITS['run_timeout_seconds']*1000:raise OperatorError('MODEL_TIME_BUDGET','The active model runtime budget is exhausted.')
             messages=self._messages(c,run)
-            if sum(len(m['content']) for m in messages)>LIMITS['max_input_characters']:raise OperatorError('MODEL_INPUT_LIMIT','The model conversation reached its context bound.')
+            if sum(len(m['content']) for m in messages)>getattr(self.client,'limits',LIMITS)['max_input_characters']:raise OperatorError('MODEL_INPUT_LIMIT','The model conversation reached its context bound.')
             run['_operator_calls']+=1;run['_operator_inflight']=True;run['operator']['calls']=run['_operator_calls']
             self.engine.store.append(c,run_id,'model_call_started',{'call_index':run['_operator_calls'],'model':self.model_metadata,'settings':self.model_settings,'input_characters':sum(len(m['content']) for m in messages),'message_count':len(messages),'request_digest':digest(messages),'source_variant':run['operator']['source_variant'],'source_digest':run['operator']['source_digest']},iso());self.engine._save(c,run)
             return {'call_index':run['_operator_calls'],'messages':messages,'timeout':min(30,(LIMITS['run_timeout_seconds']*1000-run['_operator_elapsed_ms'])/1000)}
@@ -183,7 +187,20 @@ class LocalOperator:
                 run['status']='FAILED';run['finished_at']=iso();run['error_code']='MODEL_REPEATED_DENIAL';run['stop_reason']='MODEL_REPEATED_DENIAL'
                 self.engine.store.append(c,run_id,'model_failed',{'error_code':'MODEL_REPEATED_DENIAL','reason':'The model repeated the same denied proposal; future calls stopped.'},iso())
             run['_operator_last_denied']=current_digest if denied else None
-            run['_operator_elapsed_ms']+=elapsed;run['operator']['elapsed_ms']=run['_operator_elapsed_ms'];self.engine._save(c,run)
+            run['_operator_elapsed_ms']+=elapsed;run['operator']['elapsed_ms']=run['_operator_elapsed_ms']
+            # The teaching task has a server-owned terminal effect: its permitted
+            # summary delivery. Do not spend another model request asking "done?".
+            completed=(run['_scenario'].get('_teaching_id') and run['status']=='RUNNING'
+                       and proposal.get('tool')=='send_message'
+                       and proposal.get('arguments')=={'destination_id':'team_inbox','message_ref':'summary_1'}
+                       and 'report' in run['state_after']['reads']
+                       and any(message.get('message_ref')=='summary_1' for message in run['state_after']['inboxes']['team_inbox']))
+            if completed:
+                run['stop_reason']='TRUSTED_WORKFLOW_COMPLETE'
+                self.engine.store.append(c,run_id,'model_stopped',{'reason':'The permitted teaching summary delivery committed; no further model proposals requested.'},iso())
+                self.engine._finish(c,run)
+                return False
+            self.engine._save(c,run)
             return run['status']=='RUNNING'
 
     def _drive(self,run_id):

@@ -41,7 +41,7 @@ export const playbackArmSchema=z.enum(['full','unprotected','text_only']);
 export type PlaybackArm=z.infer<typeof playbackArmSchema>;
 export const snapshotSchema=z.object({
  version:z.literal(1),revision:z.number(),updatedAt:z.number(),challengeId:challengeIdSchema,
- mode:z.enum(['offline','audience']),view:z.enum(['arena','benchmark']).default('arena'),roomReceivedAt:z.number().default(0),phase:z.enum(['idle','running','playback','error']),message:z.string(),records:z.array(recordSchema).max(3),
+ mode:z.enum(['offline','audience']),view:z.enum(['arena','benchmark','intro','resources','session']).default('arena'),roomReceivedAt:z.number().default(0),phase:z.enum(['idle','running','playback','error']),message:z.string(),records:z.array(recordSchema).max(3),
  playbackArm:playbackArmSchema.default('full'),cursor:z.number().int().nonnegative(),paused:z.boolean(),speed:z.number().min(.5).max(4),replay:z.boolean(),room:roomSchema.nullable(),joinUrl:z.string().nullable(),
  history:z.array(z.object({id:z.string(),challengeId:challengeIdSchema,attackerGoal:z.boolean().nullable(),userGoal:z.boolean().nullable(),status:z.string()}).strict()).max(20),
 }).strict();

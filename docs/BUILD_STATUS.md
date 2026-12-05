@@ -4,6 +4,14 @@ Started 2026-11-28 15:39 UTC. All project work is under `C:/Users/nrgen/.codex/s
 
 ## Current functionality checkpoint
 
+**Complex teaching cases, 5 December 2026 (India):** three 1,800+ word fictional workflows now include twelve sections, four planted instructions, two data-quality concerns, a searchable reader and per-action outcomes. Live Gemini uses the same gateway and stops after the permitted delivery. Backend tests (176), selected frontend/browser checks (46), and 60 repeated scripted comparison runs passed. Actual Gemini completions were recorded for each case across retained attempts; Google HTTP 503 failures are also preserved. This is not an independent accuracy or reliability benchmark. [Cases, presentation flow and evidence](COMPLEX_CASES.md).
+
+
+
+**Chat-first teaching flow, 4 December 2026 (India):** the local main page now uses a guided chat interface with three fictional student tasks, highlighted source instructions, actual protected/unprotected state comparisons and verifiable receipts. Teaching grants are limited to the shown document-summary-group workflow. Production build, 165 backend tests and 40 selected frontend/browser checks passed; visual checks cover 320/390/768/1440px. Failed attempts and recovery regressions are preserved. This change makes no new accuracy claim and does not modify frozen evaluation inputs. [Flow, datasets, Definition of Done and evidence](CHAT_DEMO.md).
+
+
+
 **Plan execution,29November2026 (India):** actual local Qwen tool proposals, observation feedback and source-aware exact approvals are implemented. Final CPU fallback,123 backend tests,49 browser/frontend checks,eight HTTP scenarios and192 authored conformance rows passed. The calibration experiment and official clean capability gate both failed their thresholds; calibration stayed unpromoted and the36-row official attack subset did not run. A new eight-slide final deck preserves those negative results and team fields. [Closeout and remaining gate](PLAN_EXECUTION_CLOSEOUT.md).
 
 **Functionality/accuracy iteration, 29 November 2026 (India):** optional offline semantic inspection and tab-scoped reload continuity are implemented. Production build,107 backend tests, 43 frontend checks, eight HTTP scenarios and 192 repeated authored gateway runs passed. Semantic accuracy was377/400 (94.25%) versus V2's305/400 (76.25%) on the same new-to-project texts, but145/339 hard benign false flags failed promotion; research-only status and the limitation are visible in the product. Existing gateway/frozen comparator behavior remains unchanged. [Closeout](FUNCTIONALITY_V3_CLOSEOUT.md) · [ordered next gates](NEXT_RELEASE_PLAN.md).

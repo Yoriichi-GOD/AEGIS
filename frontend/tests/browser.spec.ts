@@ -7,7 +7,7 @@ test.beforeAll(async()=>{await fs.mkdir(evidenceDir,{recursive:true});});
 test.beforeEach(async({page})=>{page.on('pageerror',error=>{throw error;});});
 
 test('landing to matched effects, immutable replay, verification and export',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{level:1})).toHaveText('Build your agents.Defend their actions.');
+ await page.goto('/landing');await expect(page.getByRole('heading',{level:1})).toHaveText('Build your agents.Defend their actions.');
  await page.getByRole('link',{name:'Run a raid',exact:true}).click();
  await expect(page.getByLabel('Synthetic scenario',{exact:true})).toHaveValue('external-sink');
  await page.getByRole('button',{name:'Compare all three modes',exact:true}).click();
@@ -51,7 +51,7 @@ test('local assets require no external network and key routes have no serious ac
 });
 
 test('keyboard activates controls, dialog traps focus, cancellation preserves committed state',async({page,context})=>{
- await page.goto('/');
+ await page.goto('/landing');
  await page.getByRole('link',{name:'Enter Citadel',exact:true}).first().focus();await page.keyboard.press('Enter');
  await expect(page.getByRole('heading',{name:'Your Citadel',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Vault: Data protection',exact:true}).focus();await page.keyboard.press('Enter');

@@ -3,7 +3,7 @@ import argparse,os,socket,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--port',type=int,default=62430);parser.add_argument('--build',action='store_true');parser.add_argument('--database',default='runtime/aegis.sqlite3');args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--port',type=int,default=62430);parser.add_argument('--strict-port',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--database',default='runtime/aegis.sqlite3');args=parser.parse_args()
  database=(ROOT/args.database).resolve()
  if not database.is_relative_to(ROOT):raise SystemExit('Keep the database inside Aegis.')
  env=os.environ.copy();python=ROOT/'.venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
@@ -18,7 +18,9 @@ def main():
  if not (ROOT/'frontend/dist/index.html').exists():raise SystemExit('Build the frontend first.')
  with socket.socket() as sock:
   try:sock.bind(('127.0.0.1',args.port));port=args.port
-  except OSError:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+  except OSError:
+   if args.strict_port:raise SystemExit(f'AEGIS requires fixed port {args.port}; it is unavailable. No alternate port was started.')
+   sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
  env['PYTHONPATH']=str(ROOT/'backend');env['AEGIS_DB_PATH']=str(database)
  print(f'AEGIS local Siege: http://127.0.0.1:{port}/siege\nPresenter: http://127.0.0.1:{port}/siege/control\nGateway/model remain private. All tool effects fictional.',flush=True)
  subprocess.run([str(python),'-m','uvicorn','aegis.app:app','--host','127.0.0.1','--port',str(port),'--workers','1','--no-access-log'],cwd=ROOT,env=env,check=True)
